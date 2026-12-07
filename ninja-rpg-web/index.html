@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPG Ninja Online — Kairen</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/battle.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚔️ RPG Ninja Online <span class="logo-sub">— Continente de Kairen</span></div>
+  <nav id="nav" class="nav hidden">
+    <button data-route="home">Início</button>
+    <button data-route="characters">Personagens</button>
+    <button data-route="campaign">Campanha</button>
+    <button data-route="arena">Arena</button>
+    <button data-route="summon">Invocar</button>
+    <button data-route="shop">Loja</button>
+    <button data-route="missions">Missões</button>
+    <button data-route="social">Clã &amp; Amigos</button>
+  </nav>
+  <div id="wallet" class="wallet hidden"></div>
+  <button id="logoutBtn" class="btn btn-ghost hidden">Sair</button>
+</header>
+<main id="app" class="app"></main>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

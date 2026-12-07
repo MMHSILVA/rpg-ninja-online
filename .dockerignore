@@ -1,0 +1,6 @@
+target/
+*.log
+.env
+.DS_Store
+ninja-rpg-api/target/
+tools/__pycache__/

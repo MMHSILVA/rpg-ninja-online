@@ -1,0 +1,7 @@
+target/
+*.class
+*.log
+.env
+.DS_Store
+tools/__pycache__/
+ninja-rpg-api/target/

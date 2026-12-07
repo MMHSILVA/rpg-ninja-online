@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: ninja-rpg-api
+  datasource:
+    # Railway: defina DB_URL/DB_USER/DB_PASSWORD a partir do serviço Postgres
+    # (ex.: DB_URL=jdbc:postgresql://${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/${{Postgres.PGDATABASE}}).
+    # Se DB_URL não estiver definido, monta a URL a partir das variáveis PG*
+    # que a Railway injeta (PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD).
+    # NÃO use DATABASE_URL direto aqui: ela vem no formato postgres://, não JDBC.
+    url: ${DB_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:ninja_rpg}}
+    username: ${DB_USER:${PGUSER:ninja}}
+    password: ${DB_PASSWORD:${PGPASSWORD:ninja}}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+app:
+  jwt:
+    secret: ${JWT_SECRET:troque-este-segredo-em-producao-com-ao-menos-32-caracteres!!}
+logging:
+  level:
+    com.ninjarpg: INFO
