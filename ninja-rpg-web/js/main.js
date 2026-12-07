@@ -1,6 +1,7 @@
 import { api } from './service/api.js';
 import { state } from './model/state.js';
-import { showAuth, refreshWallet } from './view/auth.js';
+import { refreshWallet } from './view/auth.js';
+import { showAuth } from './controller/auth.js';
 import { showRoute } from './controller/game.js';
 import { showBattle } from './controller/battle.js';
 import { connectWs, disconnectWs } from './service/ws.js';
