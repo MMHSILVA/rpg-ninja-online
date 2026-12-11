@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prévia — Batalha 3D do RPG Ninja Online</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/battle.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<main class="app">
+  <h1>⚔️ Prévia da batalha 3D — Continente de Kairen</h1>
+  <p class="muted">Prévia local com dados simulados (sem servidor): Ren, Mira, Sora e Dain contra
+  inimigos sombrios. No jogo de verdade, quem manda nos eventos é o servidor — o 3D só anima o replay.
+  Se o 3D falhar no aparelho, a batalha segue nos cartões 2D.</p>
+  <div id="stage" class="battle3d-stage"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="btnAtk">Sora ataca (combo)</button>
+    <button class="btn btn-blue" id="btnHeal">Mira cura o Ren</button>
+    <button class="btn btn-ghost" id="btnEnemy">Inimigo ataca a Mira</button>
+    <button class="btn btn-ghost" id="btnKo">Dain derruba um inimigo</button>
+  </div>
+  <p class="muted" id="status">Carregando modelos 3D…</p>
+</main>
+<script type="module">
+import { mountBattle3D } from './js/view/battle3d.js';
+
+const battle = {
+  round: 1, comboCount: 3, finished: false, currentActorId: 'A3',
+  fighters: [
+    { id: 'A1', name: 'Ren Kagura', element: 'FOGO', team: 'A', hp: 430, maxHp: 520, alive: true },
+    { id: 'A2', name: 'Mira Sazanami', element: 'AGUA', team: 'A', hp: 480, maxHp: 480, alive: true },
+    { id: 'A3', name: 'Sora Inazuma', element: 'RAIO', team: 'A', hp: 450, maxHp: 450, alive: true },
+    { id: 'A4', name: 'Dain Kurogane', element: 'TERRA', team: 'A', hp: 620, maxHp: 620, alive: true },
+    { id: 'B1', name: 'Kuro Yamikage', element: 'SOMBRA', team: 'B', hp: 380, maxHp: 500, alive: true },
+    { id: 'B2', name: 'Luna Umbra', element: 'SOMBRA', team: 'B', hp: 470, maxHp: 470, alive: true },
+  ],
+  log: [],
+};
+const stage = await mountBattle3D(document.getElementById('stage'), battle);
+document.getElementById('status').textContent = stage
+  ? '3D carregado. Toque nos botões para ver o replay dos turnos.'
+  : '3D indisponível neste aparelho — no jogo, valeria o fallback 2D.';
+
+const f = id => battle.fighters.find(x => x.id === id);
+async function act(events, mutate) {
+  if (!stage) return;
+  mutate();
+  stage.update(battle);
+  await stage.playEvents(events);
+  stage.update(battle);
+}
+document.getElementById('btnAtk').onclick = () => act(
+  [{ type: 'DAMAGE', actorId: 'A3', targetId: 'B1', value: 87, jutsuName: 'Relâmpago Cortante' }],
+  () => { f('B1').hp = Math.max(1, f('B1').hp - 87); battle.currentActorId = 'A1'; });
+document.getElementById('btnHeal').onclick = () => act(
+  [{ type: 'HEAL', actorId: 'A2', targetId: 'A1', value: 74, jutsuName: 'Maré Curativa' }],
+  () => { f('A1').hp = Math.min(f('A1').maxHp, f('A1').hp + 74); battle.currentActorId = 'A4'; });
+document.getElementById('btnEnemy').onclick = () => act(
+  [{ type: 'DAMAGE', actorId: 'B1', targetId: 'A2', value: 63, jutsuName: 'Garra Sombria' }],
+  () => { f('A2').hp = Math.max(1, f('A2').hp - 63); battle.currentActorId = 'A3'; });
+document.getElementById('btnKo').onclick = () => act(
+  [{ type: 'DAMAGE', actorId: 'A4', targetId: 'B2', value: 470, jutsuName: 'Terremoto' },
+   { type: 'FAINT', actorId: 'B2', targetId: 'B2', value: 0 }],
+  () => { f('B2').hp = 0; f('B2').alive = false; });
+</script>
+</body>
+</html>

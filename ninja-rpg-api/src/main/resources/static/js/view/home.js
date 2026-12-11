@@ -2,6 +2,7 @@ import { el, esc, pct, toast } from '../util/format.js';
 import { api } from '../service/api.js';
 import { state, setCharacters } from '../model/state.js';
 import { ELEMENT_COLORS } from '../util/constants.js';
+import { mountTeam3D } from './battle3d.js';
 
 function charCard(c, actions = true) {
   const card = el(`<div class="char-card ${c.teamSlot ? 'in-team' : ''}">
@@ -27,8 +28,15 @@ export async function renderHome(app) {
   const chars = await api.get('/characters');
   setCharacters(chars);
   const grid = el('<div class="grid"></div>');
-  chars.filter(c => c.teamSlot).forEach(c => grid.appendChild(charCard(c, false)));
+  const team = chars.filter(c => c.teamSlot);
+  team.forEach(c => grid.appendChild(charCard(c, false)));
   app.appendChild(el('<h2>Seu time (4)</h2>'));
+  if (localStorage.getItem('ninja.battle3d') !== '0' && team.length) {
+    const stage = el('<div class="battle3d-stage team3d-stage"></div>');
+    app.appendChild(stage);
+    // Sem await: a home não espera o 3D; se falhar, some e fica o 2D.
+    mountTeam3D(stage, team).then(ok => { if (!ok) stage.remove(); });
+  }
   app.appendChild(grid);
   const events = await api.get('/events/active').catch(() => []);
   if (events.length) {

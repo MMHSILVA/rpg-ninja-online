@@ -6,3 +6,27 @@
 .battle-log { background: #0a0714; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; max-height: 260px; overflow-y: auto; font-size: .9rem; }
 .battle-log div { padding: 3px 0; border-bottom: 1px solid #1c1533; }
 .vs { text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--accent2); margin: 8px 0; }
+
+/* Palco 3D (Three.js) — os cartões 2D continuam abaixo como fallback/info. */
+.battle3d-stage { position: relative; width: 100%; height: min(58vh, 480px); min-height: 320px;
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: #120c20; margin: 12px 0; }
+.team3d-stage { height: min(46vh, 380px); }
+.battle3d-stage canvas { display: block; }
+.battle3d-loading { padding: 18px; text-align: center; }
+.battle3d-toggle { margin-top: 10px; text-align: right; }
+.battle3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.battle3d-label { position: absolute; transform: translate(-50%, -100%); text-align: center;
+  font-size: .78rem; font-weight: 700; color: var(--text); text-shadow: 0 1px 4px #000; white-space: nowrap; }
+.battle3d-label.enemy b { color: #fca5a5; }
+.battle3d-label.current b { color: var(--gold); }
+.battle3d-label.dead { opacity: .45; }
+.battle3d-hp { width: 74px; height: 7px; margin: 3px auto 0; background: rgba(0,0,0,.65);
+  border: 1px solid rgba(255,255,255,.35); border-radius: 4px; overflow: hidden; }
+.battle3d-hp > div { height: 100%; background: var(--green); transition: width .45s ease; }
+.battle3d-label.enemy .battle3d-hp > div { background: var(--red); }
+.battle3d-float { position: absolute; transform: translate(-50%, -100%); font-weight: 900;
+  font-size: 1.15rem; text-shadow: 0 2px 6px #000; white-space: nowrap; }
+.battle3d-float.dmg { color: #f87171; }
+.battle3d-float.heal { color: #4ade80; }
+.battle3d-float.stun { color: var(--gold); font-size: .95rem; }

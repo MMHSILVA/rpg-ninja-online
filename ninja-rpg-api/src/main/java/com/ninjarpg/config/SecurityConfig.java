@@ -28,7 +28,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                     .requestMatchers("/api/v1/auth/**", "/ws/**", "/actuator/health").permitAll()
                     // Front servido pelo Spring (src/main/resources/static/)
-                    .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/favicon.ico").permitAll()
+                    .requestMatchers("/", "/index.html", "/preview-3d.html", "/css/**", "/js/**", "/vendor/**", "/favicon.ico").permitAll()
                     .anyRequest().authenticated())
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(rateLimitFilter, JwtAuthenticationFilter.class);

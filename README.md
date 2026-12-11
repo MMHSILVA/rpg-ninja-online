@@ -125,3 +125,26 @@ isso). Não é preciso mudar nenhuma permissão do app.
   balanceamento fino ficam para depois do MVP.
 - Segredo JWT padrão em `application.yml` é só para desenvolvimento:
   **troque `JWT_SECRET` em produção**.
+
+## Batalha 3D (2026-12-11, local — aguardando aprovação p/ deploy)
+
+- Cena Three.js r160 vendada (`vendor/`, sem CDN) + modelos KayKit CC0
+  reaproveitados do O Sistema: Ren → knight, Mira → mage, Sora →
+  rogue_hooded, Dain → barbarian; demais/inimigos pelo elemento, com
+  tint escuro no time inimigo. Armas nas mãos, arena com pilares,
+  lanternas, névoa e partículas, etiquetas HTML com nome/HP e anel
+  dourado no lutador da vez.
+- **Só renderização**: o replay anima os eventos que o servidor já
+  devolve no log da batalha (DAMAGE/HEAL/BUFF/DEBUFF/STATUS_*/FAINT);
+  nenhum dano/resultado é calculado no cliente. Back-end intocado,
+  exceto liberar `/vendor/**` e `/preview-3d.html` como estáticos no
+  `SecurityConfig` (sem isso os modelos dariam 403).
+- **Fallback 2D**: botão 3D/2D na tela de batalha (preferência salva);
+  se WebGL/modelos falharem, os cartões 2D seguem como sempre. O time
+  também aparece em 3D na tela principal (some se falhar).
+- Prévia sem servidor: `preview-3d.html` (botões simulam os turnos).
+- Verificado: `mvn -o test` **19 testes, 0 falhas**; imports JS e
+  assets conferidos; app local (H2) servindo `/`, `/preview-3d.html`,
+  `/vendor/three.module.js`, GLB e `battle3d.js` com 200. Sem
+  Chromium nesta VM: **a cena ainda não foi vista renderizada** —
+  precisa do olhar do Marcelo na prévia antes do deploy.
